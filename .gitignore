@@ -1,0 +1,7 @@
+*.csv
+*.parquet
+*.zip
+*.joblib
+.ipynb_checkpoints/
+archive/
+.ipynb_checkpoints/
