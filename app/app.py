@@ -482,13 +482,19 @@ def _build_24h_sensitivity_chart(
     )
 
     fig.update_layout(
-        title="24-Hour Departure Sensitivity (Stage 4 AI vs. Stage 3 Baseline)",
+        title={
+            "text": "24-Hour Departure Sensitivity (Stage 4 AI vs. Stage 3 Baseline)",
+            "x": 0,
+            "y": 0.98,
+            "yref": "container",
+            "yanchor": "top",
+        },
         xaxis_title="Departure Hour",
         yaxis_title="Predicted Duration (min)",
         template="plotly_white",
-        height=320,
-        margin={"l": 16, "r": 16, "t": 44, "b": 16},
-        legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1},
+        height=360,
+        margin={"t": 90, "l": 40, "r": 20, "b": 40},
+        legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "left", "x": 0},
         xaxis={"tickmode": "array", "tickvals": [f"{h:02d}:00" for h in range(0, 24, 3)]},
     )
     return fig
@@ -875,12 +881,18 @@ def render_experiment_explorer_tab() -> None:
         )
         fig_bench.update_layout(
             barmode="group",
-            title=f"Stage 3 vs. Stage 4 — {metric_choice}",
+            title={
+                "text": f"Stage 3 vs. Stage 4 — {metric_choice}",
+                "x": 0,
+                "y": 0.98,
+                "yref": "container",
+                "yanchor": "top",
+            },
             yaxis_title=metric_choice,
             template="plotly_white",
-            height=370,
-            margin={"l": 16, "r": 16, "t": 48, "b": 16},
-            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1},
+            height=400,
+            margin={"t": 90, "l": 40, "r": 20, "b": 40},
+            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "left", "x": 0},
         )
         st.plotly_chart(fig_bench, width="stretch")
 
@@ -930,9 +942,9 @@ def render_experiment_explorer_tab() -> None:
             barmode="group",
             yaxis_title="Test MAE (seconds)",
             template="plotly_white",
-            height=360,
-            margin={"l": 16, "r": 16, "t": 32, "b": 16},
-            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1},
+            height=380,
+            margin={"t": 60, "l": 40, "r": 20, "b": 40},
+            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "left", "x": 0},
         )
         st.plotly_chart(fig_sub, width="stretch")
         st.dataframe(
@@ -970,11 +982,11 @@ def render_experiment_explorer_tab() -> None:
         fig_ret.update_layout(
             barmode="group",
             yaxis_title="Cohort Retention (%)",
-            yaxis={"range": [0, 112]},
+            yaxis={"range": [0, 114]},
             template="plotly_white",
-            height=290,
-            margin={"l": 16, "r": 16, "t": 32, "b": 16},
-            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "right", "x": 1},
+            height=310,
+            margin={"t": 60, "l": 40, "r": 20, "b": 40},
+            legend={"orientation": "h", "yanchor": "bottom", "y": 1.02, "xanchor": "left", "x": 0},
         )
         st.plotly_chart(fig_ret, width="stretch")
 
@@ -992,12 +1004,18 @@ def render_experiment_explorer_tab() -> None:
             ]
         )
         fig_dis.update_layout(
-            title="Outlier Disagreement Audit (IQR vs. Regime-Aware IsoForest)",
+            title={
+                "text": "Outlier Disagreement Audit (IQR vs. Regime-Aware IsoForest)",
+                "x": 0,
+                "y": 0.96,
+                "yref": "container",
+                "yanchor": "top",
+            },
             xaxis_title="Trip Count",
             xaxis={"range": [0, 92000]},
             template="plotly_white",
-            height=220,
-            margin={"l": 16, "r": 16, "t": 40, "b": 16},
+            height=245,
+            margin={"t": 60, "l": 40, "r": 20, "b": 40},
         )
         st.plotly_chart(fig_dis, width="stretch")
 

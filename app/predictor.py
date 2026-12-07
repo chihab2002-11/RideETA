@@ -31,6 +31,15 @@ def check_artifacts_available() -> tuple[bool, list[str]]:
     return len(missing) == 0, missing
 
 
+def _load_booster(path: Path) -> lgb.Booster:
+    """Load a LightGBM Booster, normalizing CRLF line endings if present."""
+    raw_bytes = path.read_bytes()
+    if b"\r\n" in raw_bytes:
+        model_str = raw_bytes.decode("utf-8").replace("\r\n", "\n")
+        return lgb.Booster(model_str=model_str)
+    return lgb.Booster(model_file=str(path))
+
+
 @st.cache_resource(show_spinner="Loading LightGBM boosters and Divvy station artifacts...")
 def load_artifacts() -> dict[str, Any]:
     """Load both LightGBM Boosters and JSON preprocessing metadata once per app session."""
@@ -43,8 +52,8 @@ def load_artifacts() -> dict[str, Any]:
     with ARTIFACTS_JSON_PATH.open("r", encoding="utf-8") as fh:
         meta = json.load(fh)
 
-    booster_s4 = lgb.Booster(model_file=str(STAGE4_MODEL_PATH))
-    booster_s3 = lgb.Booster(model_file=str(STAGE3_MODEL_PATH))
+    booster_s4 = _load_booster(STAGE4_MODEL_PATH)
+    booster_s3 = _load_booster(STAGE3_MODEL_PATH)
 
     stations = meta["stations"]
     station_by_id = {int(st_item["id"]): st_item for st_item in stations}
